@@ -1,0 +1,26 @@
+<!-- Требование 4.1: регистрация/авторизация перед началом работы -->
+<Window x:Class="CarBuilder.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход - Сборка автомобиля" Height="380" Width="380"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <StackPanel Margin="25" VerticalAlignment="Center">
+        <TextBlock Text="Конструктор автомобиля" FontSize="20" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0 0 0 20"/>
+
+        <TextBlock Text="Логин:" Margin="0 0 0 3"/>
+        <TextBox x:Name="UsernameBox" Height="26" Margin="0 0 0 10"/>
+
+        <TextBlock Text="Пароль:" Margin="0 0 0 3"/>
+        <PasswordBox x:Name="PasswordBox" Height="26" Margin="0 0 0 10"/>
+
+        <TextBlock Text="Полное имя (для регистрации):" Margin="0 0 0 3"/>
+        <TextBox x:Name="FullNameBox" Height="26" Margin="0 0 0 15"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" Margin="0 0 0 10"/>
+
+        <Button Content="Войти" Height="35" Margin="0 0 0 10" Click="LoginButton_Click"/>
+        <Button Content="Зарегистрироваться" Height="35" Click="RegisterButton_Click"/>
+    </StackPanel>
+</Window>

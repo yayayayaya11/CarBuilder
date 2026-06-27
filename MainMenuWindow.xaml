@@ -1,0 +1,21 @@
+<!--
+    Главное меню после авторизации - 2 кнопки:
+    "Собрать автомобиль" (требования 4.2, 4.3) и
+    "Просмотреть чужие сборки" (требование 4.4)
+-->
+<Window x:Class="CarBuilder.MainMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Конструктор автомобиля - Главное меню"
+        Height="300" Width="420" WindowStartupLocation="CenterScreen">
+
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="WelcomeText" FontSize="16" Margin="0 0 0 25" HorizontalAlignment="Center"/>
+
+        <Button Content="Собрать автомобиль" Width="280" Height="40" Margin="0 0 0 15"
+                Click="BuildCar_Click"/>
+
+        <Button Content="Просмотреть чужие сборки" Width="280" Height="40"
+                Click="ViewBuilds_Click"/>
+    </StackPanel>
+</Window>

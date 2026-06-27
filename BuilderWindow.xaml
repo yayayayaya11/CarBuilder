@@ -1,0 +1,54 @@
+<!--
+    Окно сборки автомобиля.
+    Требование 4.2: выбор кузова, двигателя ПОД кузов (т.е. список
+    двигателей зависит от выбранного кузова), трансмиссии и цвета.
+    Требование 4.3: просмотр итоговых характеристик и сохранение сборки.
+-->
+<Window x:Class="CarBuilder.BuilderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сборка автомобиля" Height="560" Width="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>   <!-- левая часть: выбор частей -->
+            <ColumnDefinition Width="280"/> <!-- правая часть: итоговые характеристики -->
+        </Grid.ColumnDefinitions>
+
+        <!-- ======= ЛЕВАЯ ЧАСТЬ: выбор компонентов ======= -->
+        <StackPanel Grid.Column="0" Margin="0 0 15 0">
+            <TextBlock Text="Конструктор автомобиля" FontSize="18" FontWeight="Bold" Margin="0 0 0 15"/>
+
+            <TextBlock Text="1. Кузов:" Margin="0 0 0 3"/>
+            <!--
+                Когда меняется кузов - нужно пересчитать список доступных
+                двигателей (требование "двигателя под кузов"), поэтому
+                подписываемся на SelectionChanged.
+            -->
+            <ComboBox x:Name="BodyCombo" Margin="0 0 0 12" SelectionChanged="BodyCombo_SelectionChanged"/>
+
+            <TextBlock Text="2. Двигатель (список зависит от выбранного кузова):" Margin="0 0 0 3"/>
+            <ComboBox x:Name="EngineCombo" Margin="0 0 0 12" SelectionChanged="AnyPart_SelectionChanged"/>
+
+            <TextBlock Text="3. Трансмиссия:" Margin="0 0 0 3"/>
+            <ComboBox x:Name="TransmissionCombo" Margin="0 0 0 12" SelectionChanged="AnyPart_SelectionChanged"/>
+
+            <TextBlock Text="4. Цвет кузова:" Margin="0 0 0 3"/>
+            <ComboBox x:Name="ColorCombo" Margin="0 0 0 20" SelectionChanged="AnyPart_SelectionChanged"/>
+
+            <TextBlock Text="Название сборки (для сохранения):" Margin="0 0 0 3"/>
+            <TextBox x:Name="BuildNameBox" Margin="0 0 0 15"/>
+
+            <Button Content="Сохранить сборку" Height="38" Click="SaveBuild_Click"/>
+        </StackPanel>
+
+        <!-- ======= ПРАВАЯ ЧАСТЬ: итоговые характеристики (обновляются "вживую") ======= -->
+        <Border Grid.Column="1" BorderBrush="#CCC" BorderThickness="1" Padding="15" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Характеристики авто" FontWeight="Bold" FontSize="15" Margin="0 0 0 12"/>
+                <TextBlock x:Name="SpecsText" TextWrapping="Wrap" FontSize="13" LineHeight="22"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
